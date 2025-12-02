@@ -1,0 +1,29 @@
+[project]
+name = "image_tools"
+version = "0.1.0"
+description = "Advanced image processing package: background removal, enhancement, AI upscaling, batch processing, caching, CLI & API."
+readme = "README.md"
+requires-python = ">=3.8"
+
+authors = [
+  { name = "Alok Kumar Kaushal", email = "alokkaushal42@gmail.com" }
+]
+license = { text = "MIT" }
+
+dependencies = [
+  "Pillow>=9.0.0",
+  "rembg>=2.0.0",
+  "numpy>=1.23"
+]
+
+optional-dependencies = {
+  ai = ["torch>=1.8", "realesrgan"], 
+  api = ["fastapi", "uvicorn", "python-multipart"]
+}
+
+[project.scripts]
+image-tools = "image_tools.cli:main"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
